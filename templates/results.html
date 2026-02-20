@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Ranking Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .resume-card {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: #eef2ff;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+
+        .top {
+            background: #d1fae5;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            text-decoration: none;
+            background: #4f46e5;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Resume Ranking Results</h2>
+
+    {% for name, score in results %}
+        <div class="resume-card {% if loop.index == 1 %}top{% endif %}">
+            <span>{{ name }}</span>
+            <span>{{ score }}%</span>
+        </div>
+    {% endfor %}
+
+    <a href="/" class="back-btn">Back</a>
+</div>
+
+</body>
+</html>
